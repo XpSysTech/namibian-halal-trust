@@ -1,0 +1,131 @@
+<!-- Page Hero / Title -->
+<section class="mx-auto max-w-6xl px-4 pt-10">
+    <div class="relative overflow-hidden rounded-3xl bg-white px-6 py-8 shadow-sm ring-1 ring-slate-200">
+        <!-- Blue decorative overlay -->
+        <div class="pointer-events-none absolute -right-28 -top-28 h-72 w-72 rounded-full bg-blue-600/10"></div>
+
+        <!-- Breadcrumb / context -->
+        <p class="text-sm text-slate-500">
+            Home <span class="mx-1">/</span>
+            <span class="text-slate-700">Certified Clients</span>
+        </p>
+
+        <!-- Title -->
+        <h1 class="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
+            Certified Clients &amp; Products
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mt-2 max-w-2xl text-sm text-slate-600">
+            This public directory lists businesses and products certified by the
+            <span class="font-medium text-slate-800">Namibia Halaal Trust</span>.
+            Verify certification status, validity dates, and approved product categories.
+        </p>
+
+        <!-- Actions -->
+        <div class="mt-6 flex flex-wrap gap-3">
+            <a routerLink="/verify-certificate"
+                class="rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700">
+                Verify a Certificate
+            </a>
+
+            <a routerLink="/apply"
+                class="rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50">
+                Apply for Certification
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- Certified Clients & Products -->
+<section id="clients" class="mx-auto max-w-6xl px-4 py-10">
+  <div class="relative overflow-hidden rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+    <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-blue-600/10"></div>
+
+    <div class="flex flex-col gap-2">
+      <h2 class="text-lg font-semibold text-slate-900">Certified Clients &amp; Products</h2>
+      <p class="text-sm text-slate-600">
+        A public directory of verified clients, certificates, and certified products.
+        <span *ngIf="meta" class="text-slate-500">
+          (Updated: {{ meta.lastUpdated }} • Total: {{ meta.totalCertifiedClients }})
+        </span>
+      </p>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="mt-5 rounded-2xl bg-slate-50 p-4 text-sm text-slate-600 ring-1 ring-slate-200">
+      Loading certified clients…
+    </div>
+
+    <!-- Table -->
+    <div *ngIf="!loading" class="mt-5 overflow-hidden rounded-2xl ring-1 ring-slate-200">
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead class="bg-slate-50 text-left text-slate-700">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Logo</th>
+              <th class="px-4 py-3 font-semibold">Client Name</th>
+              <th class="px-4 py-3 font-semibold">Certification #</th>
+              <th class="px-4 py-3 font-semibold">Issue</th>
+              <th class="px-4 py-3 font-semibold">Expiry</th>
+              <th class="px-4 py-3 font-semibold">Products</th>
+              <th class="px-4 py-3 font-semibold">Address</th>
+              <th class="px-4 py-3 font-semibold">Standard</th>
+              <th class="px-4 py-3 font-semibold">Category</th>
+              <th class="px-4 py-3 font-semibold">Status</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+            <tr *ngFor="let c of clients" class="hover:bg-slate-50">
+              <!-- Logo -->
+              <td class="px-4 py-3">
+                <ng-container *ngIf="c.logoUrl; else noLogo">
+                  <img [src]="c.logoUrl!" [alt]="c.clientName + ' logo'" class="h-8 w-8 rounded-lg object-cover ring-1 ring-slate-200" />
+                </ng-container>
+                <ng-template #noLogo>
+                  <span class="text-slate-400">—</span>
+                </ng-template>
+              </td>
+
+              <td class="px-4 py-3 font-medium text-slate-900">{{ c.clientName }}</td>
+              <td class="px-4 py-3">{{ c.certificationNumber }}</td>
+              <td class="px-4 py-3">{{ c.issueDate }}</td>
+              <td class="px-4 py-3">{{ c.expiryDate }}</td>
+              <td class="px-4 py-3">{{ formatProducts(c.products) }}</td>
+              <td class="px-4 py-3">{{ c.address }}</td>
+              <td class="px-4 py-3">{{ c.standard }}</td>
+              <td class="px-4 py-3">{{ c.category }}</td>
+
+              <td class="px-4 py-3">
+                <span
+                  class="rounded-full px-2.5 py-1 text-xs font-semibold ring-1"
+                  [ngClass]="badgeClasses(c.status)"
+                >
+                  {{ c.status }}
+                </span>
+              </td>
+            </tr>
+
+            <tr *ngIf="clients.length === 0">
+              <td colspan="10" class="px-4 py-6 text-center text-sm text-slate-500">
+                No certified clients found.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm text-slate-600">Tip: add filters (category, status, location) for easy searching.</p>
+      <a
+        routerLink="/verify-certificate"
+        class="rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50"
+      >
+        Verify a Certificate
+      </a>
+    </div>
+  </div>
+</section>

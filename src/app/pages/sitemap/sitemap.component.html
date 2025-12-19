@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Namibia Halaal Trust — Sitemap</title>
+
+    <!-- Tailwind CDN (for quick use). In Angular, remove this and rely on your Tailwind build. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Minimal custom CSS to draw the “diagram” connector lines -->
+    <style>
+      .tree {
+        --line: rgba(15, 23, 42, 0.35);
+      }
+      .tree ul {
+        margin-left: 0.25rem;
+        padding-left: 1.75rem;
+        position: relative;
+      }
+      .tree ul::before {
+        content: "";
+        position: absolute;
+        left: 0.55rem;
+        top: 0.2rem;
+        bottom: 0.2rem;
+        width: 1px;
+        background: var(--line);
+      }
+      .tree li {
+        position: relative;
+        padding: 0.3rem 0 0.3rem 0.75rem;
+      }
+      .tree li::before {
+        content: "";
+        position: absolute;
+        left: 0.55rem;
+        top: 1rem;
+        width: 1.1rem;
+        height: 1px;
+        background: var(--line);
+      }
+      .tree li:last-child::after {
+        content: "";
+        position: absolute;
+        left: 0.55rem;
+        top: 1rem;
+        bottom: 0.2rem;
+        width: 1px;
+        background: #fff;
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-slate-900 text-base">
+    <div class="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white">
+      <main class="mx-auto max-w-5xl px-4 py-10 sm:px-8">
+        <!-- Header -->
+        <header class="mb-8">
+          <div class="flex items-start justify-between gap-6">
+            <div>
+              <h1 class="font-mono text-2xl tracking-tight sm:text-3xl">Sitemap</h1>
+              <p class="mt-2 max-w-2xl font-mono text-sm text-slate-600">
+                Namibia Halaal Trust / Namibia Halaal Association — structured content map (diagram style).
+              </p>
+            </div>
+
+            <div class="hidden sm:block text-right">
+              <p class="font-mono text-xs text-slate-600">Contact</p>
+              <p class="font-mono text-sm">
+                <a class="underline underline-offset-4" href="tel:0813314265">0813314265</a> /
+                <a class="underline underline-offset-4" href="tel:0814485047">0814485047</a>
+              </p>
+              <p class="font-mono text-sm">
+                <!-- <a class="underline underline-offset-4" href="mailto:halaal@afol.com.na">halaal@afol.com.na</a> -->
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 h-px w-full bg-slate-900/10"></div>
+        </header>
+
+        <!-- Tree Diagram -->
+        <section class="tree rounded-2xl border border-slate-900/10 bg-white p-6 shadow-sm text-base">
+          <div class="mb-4 flex items-center justify-between gap-4">
+            <p class="font-mono text-sm text-slate-700">
+              Structure: <span class="text-slate-900">Website</span> → Navigation → Pages → Sections / Components
+            </p>
+            <span class="rounded-full border border-slate-900/10 bg-slate-50 px-3 py-1 font-mono text-xs text-slate-700">
+              v1.1
+            </span>
+          </div>
+
+          <ul class="font-mono text-base leading-relaxed">
+            <li>
+              <span class="font-semibold">Website</span>
+
+              <ul>
+                <!-- NAVIGATION (Primary menu) -->
+                <li>
+                  <span class="font-semibold">Navigation (Header)</span>
+                  <ul>
+                    <li>
+                      Top bar (logo + contacts)
+                      <ul>
+                        <li>Logo</li>
+                        <li>
+                          Phone:
+                          <a class="underline underline-offset-4" href="tel:0813314265">0813314265</a> /
+                          <a class="underline underline-offset-4" href="tel:0814485047">0814485047</a>
+                        </li>
+                        <li>
+                          Email:
+                          <!-- <a class="underline underline-offset-4" href="mailto:halaal@afol.com.na">halaal@afol.com.na</a> -->
+                        </li>
+                      </ul>
+                    </li>
+
+                    <li>
+                      Primary links
+                      <ul>
+                        <li><a href="/" class="hover:underline underline-offset-4">Home</a></li>
+                        <li><a href="/about" class="hover:underline underline-offset-4">About</a></li>
+                        <li><a href="/services" class="hover:underline underline-offset-4">Services</a></li>
+                        <li><a href="/certification-process" class="hover:underline underline-offset-4">Certification Process</a></li>
+                        <li><a href="/why-halal" class="hover:underline underline-offset-4">Why Halal</a></li>
+                        <li><a href="/verify-certificate" class="hover:underline underline-offset-4">Verify Certificate</a></li>
+                        <li><a href="/certified-clients" class="hover:underline underline-offset-4">Certified Clients</a></li>
+                        <li><a href="/contact" class="hover:underline underline-offset-4">Contact</a></li>
+                      </ul>
+                    </li>
+
+                    <li>
+                      Primary CTA
+                      <ul>
+                        <li><a href="/apply" class="hover:underline underline-offset-4">Apply for Halal Certificate</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- PAGES -->
+                <li>
+                  <span class="font-semibold">Pages</span>
+
+                  <ul>
+                    <!-- HOME -->
+                    <li>
+                      <a href="/" class="underline underline-offset-4 hover:text-slate-700">Home</a>
+                      <ul>
+                        <li>
+                          Quick intro / identity
+                          <ul>
+                            <li>Public name: Namibia Halaal Trust</li>
+                            <li>Registered name: Namibia Halaal Association</li>
+                            <li>Nationwide operations</li>
+                          </ul>
+                        </li>
+                        <li>
+                          Key CTAs
+                          <ul>
+                            <li><a href="/apply" class="hover:underline underline-offset-4">Apply</a></li>
+                            <li><a href="/verify-certificate" class="hover:underline underline-offset-4">Verify Certificate</a></li>
+                            <li><a href="/certified-clients" class="hover:underline underline-offset-4">View Certified Clients</a></li>
+                          </ul>
+                        </li>
+                        <li>
+                          Featured sections
+                          <ul>
+                            <li>Services summary</li>
+                            <li>Process snapshot</li>
+                            <li>Trust &amp; verification highlights</li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <!-- APPLY -->
+                    <li>
+                      <a href="/apply" class="underline underline-offset-4 hover:text-slate-700">Apply for Halal Certificate</a>
+                      <ul>
+                        <li>
+                          Application form
+                          <ul>
+                            <li>Business details</li>
+                            <li>Category selection</li>
+                            <li>Product list</li>
+                            <li>Supporting documents upload</li>
+                          </ul>
+                        </li>
+                        <li>Submission confirmation</li>
+                      </ul>
+                    </li>
+
+                    <!-- SERVICES -->
+                    <li>
+                      <a href="/services" class="underline underline-offset-4 hover:text-slate-700">Our Services</a>
+                      <ul>
+                        <li><a href="/services/halal-food" class="hover:underline underline-offset-4">Halal food certification</a></li>
+                        <li><a href="/services/slaughterhouse" class="hover:underline underline-offset-4">Meat &amp; Chicken slaughterhouse certification</a></li>
+                        <li><a href="/services/restaurants" class="hover:underline underline-offset-4">Restaurant certification</a></li>
+                        <li><a href="/services/bakery" class="hover:underline underline-offset-4">Bakery &amp; confectionery certification</a></li>
+                        <li><a href="/services/butchery" class="hover:underline underline-offset-4">Butchery certification</a></li>
+                        <li><a href="/services/vendors" class="hover:underline underline-offset-4">Food carts &amp; small vendors</a></li>
+                        <li><a href="/services/catering" class="hover:underline underline-offset-4">Catering services</a></li>
+                        <li><a href="/services/import-export" class="hover:underline underline-offset-4">Import &amp; export halal certification</a></li>
+                        <li><a href="/services/audits" class="hover:underline underline-offset-4">Halal audits &amp; inspections</a></li>
+                        <li><a href="/services/advisory" class="hover:underline underline-offset-4">Advisory / consulting services</a></li>
+                      </ul>
+                    </li>
+
+                    <!-- CERTIFICATION PROCESS -->
+                    <li>
+                      <a href="/certification-process" class="underline underline-offset-4 hover:text-slate-700">Certification Process</a>
+                      <ul class="list-none">
+                        <li>1. Client fills in application form</li>
+                        <li>2. Proposal acceptance &amp; payment of certification fees</li>
+                        <li>3. Client accepts proposal &amp; sends certification fees to IHCP</li>
+                        <li>4. Evaluation of ingredients / raw materials</li>
+                        <li>5. Stage 1 &amp; Stage 2 – on-site audits</li>
+                        <li>6. Decision committee</li>
+                        <li>7. Halal certificate issued</li>
+                        <li>
+                          CTA:
+                          <a href="/apply" class="underline underline-offset-4 hover:text-slate-700">Apply for Halal Certification</a>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <!-- WHY HALAL -->
+                    <li>
+                      <a href="/why-halal" class="underline underline-offset-4 hover:text-slate-700">Why Halal Certification</a>
+                      <ul>
+                        <li><a href="/why-halal#what-is-halal" class="hover:underline underline-offset-4">What is Halal?</a></li>
+                        <li><a href="/why-halal#need" class="hover:underline underline-offset-4">Why certification is needed</a></li>
+                        <li><a href="/why-halal#benefits" class="hover:underline underline-offset-4">Benefits of certification</a></li>
+                        <li>
+                          CTA:
+                          <a href="/apply" class="underline underline-offset-4 hover:text-slate-700">Apply for Halal Certification</a>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <!-- VERIFY CERTIFICATE -->
+                    <li>
+                      <a href="/verify-certificate" class="underline underline-offset-4 hover:text-slate-700">Verify Certificate</a>
+                      <ul>
+                        <li>
+                          Search
+                          <ul>
+                            <li>Enter certificate number</li>
+                            <li>Or enter client name</li>
+                          </ul>
+                        </li>
+                        <li>Result view (status, dates, scope)</li>
+                      </ul>
+                    </li>
+
+                    <!-- CERTIFIED CLIENTS -->
+                    <li>
+                      <a href="/certified-clients" class="underline underline-offset-4 hover:text-slate-700">Certified Clients &amp; Products</a>
+                      <ul>
+                        <li>
+                          Directory table fields
+                          <ul>
+                            <li>Logo</li>
+                            <li>Client name</li>
+                            <li>Certification number</li>
+                            <li>Issue date</li>
+                            <li>Expiry date</li>
+                            <li>Products</li>
+                            <li>Address</li>
+                            <li>Standard</li>
+                            <li>Category</li>
+                            <li>Status</li>
+                          </ul>
+                        </li>
+                        <li>
+                          Recommended filters (optional)
+                          <ul>
+                            <li>Category</li>
+                            <li>Status</li>
+                            <li>Location</li>
+                            <li>Search by name / certificate #</li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <!-- ABOUT -->
+                    <li>
+                      <a href="/about" class="underline underline-offset-4 hover:text-slate-700">About Us</a>
+                      <ul>
+                        <li>Official registered name: Namibia Halaal Association</li>
+                        <li>Public / commonly used name: Namibia Halaal Trust</li>
+                        <li>Year established: 2003</li>
+                        <li>Legal status: Incorporated Association not for gain</li>
+                        <li>Registration number: 21/2003/401</li>
+                        <li>Areas of operation: Nationwide</li>
+                        <li>Physical address: Windhoek</li>
+                        <li>Office hours: 9.00–17.00</li>
+                        <li>
+                          Team (optional section)
+                          <ul>
+                            <li>Leadership / committee</li>
+                            <li>Inspectors / auditors</li>
+                            <li>Admin contact</li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+
+                    <!-- CONTACT -->
+                    <li>
+                      <a href="/contact" class="underline underline-offset-4 hover:text-slate-700">Contact</a>
+                      <ul>
+                        <li>
+                          Details
+                          <ul>
+                            <li>
+                              Phone:
+                              <a class="underline underline-offset-4" href="tel:0813314265">0813314265</a> /
+                              <a class="underline underline-offset-4" href="tel:0814485047">0814485047</a>
+                            </li>
+                            <li>
+                              Email:
+                              <!-- <a class="underline underline-offset-4" href="mailto:halaal@afol.com.na">halaal@afol.com.na</a> -->
+                            </li>
+                            <li>Office hours: 9.00–17.00</li>
+                            <li>Physical address: Windhoek</li>
+                          </ul>
+                        </li>
+                        <li>
+                          Form
+                          <ul>
+                            <li>Name</li>
+                            <li>Email</li>
+                            <li>Phone</li>
+                            <li>Business name</li>
+                            <li>Category / service required</li>
+                            <li>Message</li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+
+                <!-- GLOBAL SITE ELEMENTS -->
+                <li>
+                  <span class="font-semibold">Global Components</span>
+                  <ul>
+                    <li>
+                      Header (site-wide)
+                      <ul>
+                        <li>Logo</li>
+                        <li>Top contact strip</li>
+                        <li>Primary navigation</li>
+                        <li>Primary CTA button (Apply)</li>
+                      </ul>
+                    </li>
+
+                    <li>
+                      Footer (site-wide)
+                      <ul>
+                        <li>Accreditation &amp; certification emblems</li>
+                        <li>Halal Monitoring Committee</li>
+                        <li>
+                          Social links
+                          <ul>
+                            <li><a href="#" class="hover:underline underline-offset-4">Facebook</a></li>
+                            <li><a href="#" class="hover:underline underline-offset-4">WhatsApp</a></li>
+                            <li><a href="#" class="hover:underline underline-offset-4">Instagram</a></li>
+                          </ul>
+                        </li>
+                        <li>Copyright</li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <footer class="mt-8 text-center">
+          <p class="font-mono text-xs text-slate-500">
+            Tip: XPSYS Technologies developed this sitemap for Namibia Halaal Trust.
+          </p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,1 +1,62 @@
-/* You can add global styles to this file, and also import other style files */
+/* If you load fonts from Google Fonts, put that import ABOVE Tailwind. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* Tailwind v4 */
+@import "tailwindcss";
+
+/* 1) Theme variables (design tokens) */
+@theme {
+  /* Colors → generates utilities like bg-brand-blue, text-brand-muted, ring-brand-border */
+  --color-brand-blue: #2563eb;
+  --color-brand-blueDark: #1e40af;
+  --color-brand-slate: #0f172a;
+  --color-brand-muted: #64748b;
+  --color-brand-border: #e2e8f0;
+
+  /* Shadow → generates shadow-soft */
+  --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  /* Fonts → you can reference with font-sans in utilities */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji",
+    "Segoe UI Emoji";
+}
+
+/* 2) Global base styles */
+@layer base {
+  html {
+    @apply bg-white text-brand-slate font-sans;
+  }
+
+  h1 { @apply text-4xl font-semibold tracking-tight; }
+  h2 { @apply text-3xl font-semibold tracking-tight; }
+  h3 { @apply text-2xl font-semibold; }
+
+  p { @apply text-sm text-brand-muted; }
+  a { @apply text-brand-blue hover:underline underline-offset-4; }
+}
+
+/* 3) Component helpers */
+@layer components {
+  .card {
+    @apply rounded-3xl bg-white p-6 shadow-soft ring-1 ring-brand-border;
+  }
+
+  .btn-primary {
+    @apply rounded-2xl bg-brand-blue px-5 py-3 text-sm font-semibold text-white hover:bg-brand-blueDark;
+  }
+
+  .btn-secondary {
+    @apply rounded-2xl bg-white px-5 py-3 text-sm font-semibold text-brand-slate ring-1 ring-brand-border hover:bg-slate-50;
+  }
+
+  .chip {
+    @apply rounded-full bg-slate-50 px-3 py-1 text-sm ring-1 ring-brand-border;
+  }
+
+  .temp-logo {
+    @apply h-11 w-11 rounded-2xl bg-brand-blue ring-1 ring-brand-border hover:bg-blue-400;
+  }
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
